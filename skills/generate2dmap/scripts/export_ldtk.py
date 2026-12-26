@@ -596,7 +596,8 @@ def build_project(bundle: BundleInfo, name: str, stage: Path) -> tuple[dict[str,
         markers.append(_entity(marker_defs["portal"], px, size, grid, {
             "BundleId": portal["id"], "To": portal["to"], "Shape": shape, "Activation": portal.get("activation"),
             "TravelX": travel[0], "TravelY": travel[1], "Radius": portal.get("radius"),
-            "Latch": portal.get("latch"), "RequiresMovement": portal.get("requiresMovement"),
+            "Latch": portal.get("latch", True) is not False,
+            "RequiresMovement": portal.get("requiresMovement", True) is not False,
             "EntranceByFrom": None if "entranceByFrom" not in portal else
             json.dumps(portal["entranceByFrom"], sort_keys=True, ensure_ascii=False)}, key))
         expected_entities[key] = {"x": x, "y": y, "w": w, "h": h, "iid": markers[-1]["iid"]}
