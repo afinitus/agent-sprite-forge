@@ -472,8 +472,8 @@ def run(args: argparse.Namespace) -> dict:
         parse_aspect(text)
     layouts = candidate_layouts(args.frames, aspects, envelope_aspect=envelope_aspect, safe=args.safe,
                                 budget=args.budget, max_empty=args.max_empty)
-    if args.rows or args.cols:
-        if not (args.rows and args.cols):
+    if args.rows is not None or args.cols is not None:
+        if args.rows is None or args.cols is None:
             raise PlanError("--rows and --cols go together.")
         if args.rows < 1 or args.cols < 1 or args.rows * args.cols > MAX_CELLS:
             raise PlanError(f"--rows and --cols must be positive with at most {MAX_CELLS} cells in all.")
