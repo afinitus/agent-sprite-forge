@@ -281,6 +281,10 @@ def cmd_build(args: argparse.Namespace) -> dict[str, Any]:
     if args.base is not None:
         base = _read_palette_arg(args.base)
         extra = [colour for colour in (reserved or []) if colour not in base.colors]
+        slot = base.transparent_index
+        if slot is not None and len(base) <= slot < len(base) + len(extra):
+            raise ToolError(f"--reserve would grow the base palette over its transparent index {slot}: "
+                            f"it has room for {slot - len(base)} more colour(s)")
         reserved = base.replace(colors=base.colors + tuple(extra), names=base.names + (None,) * len(extra),
                                 reserved=(True,) * (len(base) + len(extra)))
     weights = None
